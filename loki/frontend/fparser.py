@@ -2602,7 +2602,7 @@ class FParser2IR(GenericVisitor):
 
         # `name` is a DerivedType but we represent a constructor call as InlineCall for
         # which we need ProcedureSymbol
-        name = sym.Variable(name=name.name, scope=scope)
+        name = sym.ProcedureSymbol(name=name.name, scope=scope)
 
         if o.children[1] is not None:
             arguments = self.visit(o.children[1], **kwargs)

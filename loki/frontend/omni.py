@@ -1253,10 +1253,12 @@ class OMNI2IR(GenericVisitor):
         return sym.InlineCall(name, parameters=args, kw_parameters=kw_args)
 
     def visit_FstructConstructor(self, o, **kwargs):
+        scope = kwargs['scope']
         _type = self.type_from_type_attrib(o.attrib['type'], **kwargs)
         assert isinstance(_type.dtype, DerivedType)
 
-        name = sym.Variable(name=_type.dtype.name)
+        # The constructor is represented as an InlineCall with a ProcedureSymbol
+        name = sym.ProcedureSymbol(name=_type.dtype.name, scope=scope)
         args = [self.visit(a, **kwargs) for a in o]
 
         # Separate keyword argument from positional arguments
